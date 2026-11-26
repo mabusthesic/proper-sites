@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{The post title as shown}}",
+  "description": "{{The page's meta description}}",
+  "url": "https://{{host}}/{{path}}",
+  "mainEntityOfPage": "https://{{host}}/{{path}}",
+  "datePublished": "{{2026-11-24T09:00:00+00:00}}",
+  "dateModified": "{{2026-11-24T09:00:00+00:00}}",
+  "image": ["https://{{host}}/og/{{page}}.png"],
+  "author": {
+    "@type": "{{Person for a person. Organization for the lab. Never Person for an AI assistant.}}",
+    "name": "{{Author exactly as the visible byline}}",
+    "url": "https://{{author page}}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{Site or lab name}}",
+    "url": "https://{{host}}/"
+  }
+}

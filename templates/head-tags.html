@@ -1,0 +1,53 @@
+<!--
+  Head tags for one page. Template from the proper-sites guide. Licence: MIT.
+  Replace every {{...}}. Every URL is absolute. One canonical per page.
+  Checklist and sources: checklists/every-site.md, section 1.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Page title}} · {{Site name}}</title>
+<meta name="description" content="{{One or two sentences written for this page. Under about 155 characters.}}">
+<link rel="canonical" href="https://{{host}}/{{path}}">
+
+<!-- Who wrote it. Never a person who did not write or review the page. -->
+<meta name="author" content="{{Author as shown on the page}}">
+
+<!-- Only on an automated post that no person reviewed. Keep it out of the sitemap too. -->
+<!-- <meta name="robots" content="noindex, follow"> -->
+
+<!-- Social card (ogp.me). og:type is "article" on posts, "profile" on an about page. -->
+<meta property="og:site_name" content="{{Site name}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{Page title}}">
+<meta property="og:description" content="{{Same idea as the description}}">
+<meta property="og:url" content="https://{{host}}/{{path}}">
+<meta property="og:image" content="https://{{host}}/og/{{page}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{What the image shows, in words}}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Icons. Each answers 200. -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Feed autodiscovery on every page of a site with a feed. -->
+<link rel="alternate" type="application/rss+xml" title="{{Feed title}}" href="https://{{host}}/{{feed path}}">
+
+<!-- Identity. One rel="me" per profile you use. -->
+<link rel="me" href="https://github.com/{{account}}">
+
+<!-- Fonts from your own origin, with their licence file next to them. No preconnect to a font host. -->
+<link rel="preload" href="/fonts/{{font}}.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Self-hosted analytics from your own origin (see templates/caddy/analytics-proxy.Caddyfile). -->
+<!-- data-exclude-search keeps query strings out of the analytics database. -->
+<script defer src="/u/m.js" data-website-id="{{id}}" data-do-not-track="true" data-exclude-search="true"></script>
+
+<!-- Optional, only where agents are the readers (checklists/one-page-project.md). -->
+<!-- <link rel="alternate" type="text/markdown" href="/index.md"> -->
+
+<!-- Structured data: paste one block from templates/jsonld/ that matches the visible page. -->
+<!-- <script type="application/ld+json"> ... </script> -->

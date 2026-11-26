@@ -1,0 +1,16 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{Lab or team name}}",
+  "url": "https://{{host}}/",
+  "logo": "https://{{host}}/{{logo}}.png",
+  "founder": {
+    "@type": "Person",
+    "name": "{{Founder's full name}}",
+    "url": "https://{{founder's own site}}/"
+  },
+  "sameAs": [
+    "https://github.com/{{organization}}",
+    "{{every other public profile of the lab}}"
+  ]
+}

@@ -1,0 +1,81 @@
+# A single-page app with real status codes.
+# Template from the proper-sites guide. Licence: MIT. Not run through Caddy
+# while the guide was written: run `caddy validate` first.
+#
+# The usual SPA setup sends index.html with 200 for every path. Search
+# engines then see /robots.txt, /sitemap.xml and every typo as the app page
+# (soft 404s). This pattern serves the app only on its real routes.
+#
+# Put these files in the client's build folder: robots.txt, sitemap.xml,
+# privacy.html, terms.html, 404.html.
+
+app.example.org {
+	encode zstd gzip
+	root * {$APP_ROOT}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# The app server: API and socket paths.
+	handle /api/* {
+		reverse_proxy {$APP_UPSTREAM}
+	}
+	handle /socket.io/* {
+		reverse_proxy {$APP_UPSTREAM}
+	}
+
+	# The app's real routes. List every route a visitor may load directly.
+	@app path / /login /register /play
+	handle @app {
+		rewrite * /index.html
+		file_server
+	}
+
+	# Everything else is a real file or a real 404:
+	# /robots.txt (text/plain), /sitemap.xml (XML), /privacy, /terms,
+	# built assets. Missing paths fall through to handle_errors.
+	handle {
+		try_files {path} {path}.html
+		file_server
+	}
+
+	handle_errors 404 {
+		root * {$APP_ROOT}
+		rewrite * /404.html
+		file_server
+	}
+}
+
+# A second client on its own host (for example a mobile build). Give its
+# index.html a canonical to the main host, or replace this block with:
+#   m.app.example.org {
+#   	redir https://app.example.org{uri} permanent
+#   }
+m.app.example.org {
+	encode zstd gzip
+	root * {$MOBILE_APP_ROOT}
+	handle /api/* {
+		reverse_proxy {$APP_UPSTREAM}
+	}
+	handle /socket.io/* {
+		reverse_proxy {$APP_UPSTREAM}
+	}
+	@app path / /login /register /play
+	handle @app {
+		rewrite * /index.html
+		file_server
+	}
+	handle {
+		try_files {path} {path}.html
+		file_server
+	}
+	handle_errors 404 {
+		root * {$MOBILE_APP_ROOT}
+		rewrite * /404.html
+		file_server
+	}
+}

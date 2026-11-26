@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Good Fixture · a small site that passes verify.sh</title>
+  <meta name="description" content="A tiny static site used by the guide's tests. It has every head tag verify.sh checks and loads nothing from another host.">
+  <link rel="canonical" href="__BASE__/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Good Fixture">
+  <meta property="og:description" content="A tiny static site used by the guide's tests.">
+  <meta property="og:url" content="__BASE__/">
+  <meta property="og:image" content="__BASE__/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A plain blue card with no text.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Good Fixture notes" href="/rss.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Good Fixture",
+    "url": "__BASE__/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <h1>Good Fixture</h1>
+    <p>Good Fixture is a two-page test site for verify.sh. It loads its stylesheet, icon and image from its own host.</p>
+    <p>Links to other sites are fine. A link is not a load: <a href="https://github.com/">GitHub</a>.</p>
+    <p><a href="/about.html">About this fixture</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+name: A claim here is wrong or out of date
+description: Point to a sentence that no longer matches its source.
+title: "Claim out of date: "
+labels: ["claim"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: File and line
+      description: For example checklists/ai-agents.md, the GPTBot row.
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What the guide says
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What is true now
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the platform's own page, the standard, or the study. Secondary write-ups help less.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date you read the source
+      placeholder: 2026-12-01
+    validations:
+      required: true

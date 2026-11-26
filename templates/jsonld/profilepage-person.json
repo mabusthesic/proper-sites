@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://{{host}}/about",
+  "dateModified": "{{2026-11-26T10:00:00+00:00}}",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "{{Full name as on the page}}",
+    "url": "https://{{host}}/",
+    "image": "https://{{host}}/{{photo}}.jpg",
+    "jobTitle": "{{What the page says you do}}",
+    "sameAs": [
+      "https://github.com/{{account}}",
+      "{{every other public profile you list on the page}}"
+    ]
+  }
+}

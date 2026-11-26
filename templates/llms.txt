@@ -1,0 +1,14 @@
+# {{Project name}}
+
+> {{Project name}} is {{one sentence: what it is, for whom}}. It is maintained by {{name}} at https://{{host}}/. Version {{1.2.0}}, released {{2026-11-20}}, {{MIT}} licence.
+
+{{One or two plain paragraphs, no headings: how to install it, and where the answer to the most common question is.}}
+
+## Docs
+
+- [Overview](https://{{host}}/index.md): what it is and how to install it
+- [Source](https://github.com/{{owner}}/{{repo}}): the repository, with the changelog
+
+## Optional
+
+- [Privacy](https://{{host}}/privacy): what the site collects

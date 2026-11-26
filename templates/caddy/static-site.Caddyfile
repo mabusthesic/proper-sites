@@ -1,0 +1,45 @@
+# A static site with one address.
+# Template from the proper-sites guide. Licence: MIT. Not run through Caddy
+# while the guide was written: run `caddy validate` first.
+#
+# Assumes the build writes each page as a file (about.html) or a folder
+# (about/index.html), and that the site's chosen form has no trailing slash.
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+		# A Content-Security-Policy also makes the browser refuse third-party
+		# loads. Test it before turning it on. It blocks inline scripts.
+		# Content-Security-Policy "default-src 'self'; img-src 'self' data:"
+	}
+}
+
+# One host: www answers 301 to the bare host, keeping the path.
+www.example.org {
+	redir https://example.org{uri} permanent
+}
+
+example.org {
+	import security_headers
+	encode zstd gzip
+	root * {$SITE_ROOT}
+
+	# One trailing-slash form: /about/ answers 301 to /about.
+	# The root path "/" does not match, because (.+) needs a character.
+	@trailing path_regexp trailing ^(.+)/$
+	redir @trailing {re.trailing.1} permanent
+
+	# /about serves about.html or about/index.html without a redirect.
+	try_files {path}.html {path}/index.html {path}
+	file_server
+
+	# Anything that does not exist: a real 404 with a small page.
+	handle_errors 404 {
+		root * {$SITE_ROOT}
+		rewrite * /404.html
+		file_server
+	}
+}

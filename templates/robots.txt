@@ -1,0 +1,58 @@
+# robots.txt: a crawler policy by purpose.
+# Template from the proper-sites guide. Licence: MIT.
+#
+# Tokens and vendor pages: checklists/ai-agents.md. Tokens checked 2026-11-26.
+# Open each vendor page again the week you ship. Tokens change.
+#
+# How robots.txt groups work (Google, "How Google interprets robots.txt"):
+# a crawler obeys the one most specific group that names it, and ignores
+# the "*" group if a named group matches. So any Disallow line you need for
+# everyone must be repeated in every named group below.
+#
+# robots.txt is a request, not a lock. User-triggered fetchers
+# (ChatGPT-User, Perplexity-User) may not read it at all.
+
+# 1. Everyone else, including search crawlers (Googlebot, Bingbot,
+#    Applebot) and user-triggered fetchers (ChatGPT-User, Claude-User,
+#    Perplexity-User). Allowed.
+User-agent: *
+Allow: /
+# For an app, keep the API and socket paths out (repeat below):
+# Disallow: /api/
+# Disallow: /socket.io/
+
+# 2. Search crawlers for AI answer engines. Allowed. Named so the intent is
+#    written down. Without them in robots.txt they would also be allowed.
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+# Disallow: /api/
+# Disallow: /socket.io/
+
+# 3. Training. Choose ONE of 3a or 3b and delete the other.
+#    The "*" group is never read as the training token
+#    (draft-kelley-aipref-training-preference-signal-00, section 4.2),
+#    so the preference is written out either way.
+
+# 3a. Training allowed.
+User-agent: __usage_ai-training
+Allow: /
+
+# 3b. Training not allowed. Uncomment the whole group.
+#     Blocking Google-Extended also removes the site from grounding in
+#     Gemini. It does not change Google Search.
+#     A rule naming ClaudeBot takes precedence over Anthropic's general
+#     training signal.
+# User-agent: __usage_ai-training
+# User-agent: GPTBot
+# User-agent: ClaudeBot
+# User-agent: Google-Extended
+# User-agent: Applebot-Extended
+# User-agent: CCBot
+# Disallow: /
+
+# Bing has no site-wide robots.txt rule for grounding. Use the page-level
+# meta tag if you need one: <meta name="Bingbot" content="ai-grounding:disallow">
+
+Sitemap: https://example.org/sitemap.xml

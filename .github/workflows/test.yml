@@ -1,0 +1,26 @@
+# Runs the guide's self-test (verify.sh against the fixture sites).
+# Actions are pinned by commit SHA. The SHA was read from the action's own
+# repository on 2026-11-26 (git ls-remote https://github.com/actions/checkout).
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show tool versions
+        run: |
+          curl --version | head -n 1
+          python3 --version
+          shellcheck --version | head -n 2 || true
+      - name: make test
+        run: make test

@@ -1,0 +1,4 @@
+/* Same-origin stylesheet. No @import from another host. */
+body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #111; background: #fff; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; }

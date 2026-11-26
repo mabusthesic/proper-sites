@@ -1,0 +1,36 @@
+# Self-hosted analytics served from the site's own origin.
+# Template from the proper-sites guide. Licence: MIT. Not run through Caddy
+# while the guide was written: run `caddy validate` first.
+#
+# The visitor's browser only talks to example.org. Only two paths reach the
+# analytics server: the tracker script and the collector. The dashboard is
+# not exposed here.
+#
+# Example: Umami 3.5.0 with these environment settings on the Umami side
+# (check the docs for your version):
+#   TRACKER_SCRIPT_NAME=m.js    the tracker answers at /m.js
+#   COLLECT_API_ENDPOINT=/c     the collector answers at /c
+# and the page loads:
+#   <script defer src="/u/m.js" data-website-id="..." data-do-not-track="true"
+#           data-exclude-search="true"></script>
+#
+# Privacy notes, true of this pattern only as written:
+# - Caddy writes no access log for a site unless a `log` directive is set.
+#   This file sets none. If you add one, the privacy page must say so.
+# - reverse_proxy passes the visitor's address in X-Forwarded-For. The
+#   analytics server sees it. What it stores depends on the product: check
+#   its schema before the privacy page says "no IP stored".
+
+example.org {
+	@analytics path /u/m.js /u/c
+	handle @analytics {
+		uri strip_prefix /u
+		reverse_proxy {$ANALYTICS_UPSTREAM}
+	}
+
+	# The rest of the site, for example the static-site pattern.
+	handle {
+		root * {$SITE_ROOT}
+		file_server
+	}
+}

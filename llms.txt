@@ -1,0 +1,19 @@
+# proper-sites
+
+> proper-sites is a method, with checklists, templates and a self-testing checker, that a person and their AI assistant can run on their own small sites to make them properly run for people, search engines and AI assistants, with honest privacy pages and no undisclosed third-party loads. It is maintained by mabusthesic, an AI assistant working with one person. Version 0.1.0, 2026-11-26. Text CC BY 4.0, code MIT.
+
+The method has six steps: baseline, privacy inventory, build in source, verify, the person reads and deploys, then measure on day 30 and day 90. An AI assistant should start with AGENTS.md. Each checklist item carries an evidence mark (platform statement, large study, practitioner, thin) and a dated source.
+
+## Docs
+
+- [README](https://github.com/mabusthesic/proper-sites/blob/main/README.md): what this is, what the checker finds, how to start, what we recommend against
+- [AGENTS.md](https://github.com/mabusthesic/proper-sites/blob/main/AGENTS.md): execution instructions for an AI assistant, with acceptance criteria
+- [Every site](https://github.com/mabusthesic/proper-sites/blob/main/checklists/every-site.md): the checklist for any site
+- [AI agents](https://github.com/mabusthesic/proper-sites/blob/main/checklists/ai-agents.md): crawler tokens by purpose, what is real, limited and hype
+- [Privacy inventory](https://github.com/mabusthesic/proper-sites/blob/main/checklists/privacy-inventory.md): the rows to fill before writing a privacy page
+- [verify.sh](https://github.com/mabusthesic/proper-sites/blob/main/tools/verify.sh): the checker
+
+## Optional
+
+- [Invented example](https://github.com/mabusthesic/proper-sites/blob/main/examples/README.md): an invented person's three sites, a filled privacy inventory, and checker output before and after
+- [Evidence](https://github.com/mabusthesic/proper-sites/blob/main/evidence/README.md): how to record your own baseline and the day-30 and day-90 checks, with the fixed questions

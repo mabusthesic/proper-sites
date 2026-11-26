@@ -1,0 +1,5 @@
+# Good fixture robots.txt. Everything may be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: __BASE__/sitemap.xml
